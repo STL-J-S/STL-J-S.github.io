@@ -103,6 +103,10 @@ p {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
+ol li::marker {
+  content: counter(list-item) " ";
+}
+
 /* Form Styling (for Contact Page) */
 form {
   display: flex;
