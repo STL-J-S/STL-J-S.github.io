@@ -3,6 +3,147 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STL John S. Website</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 2rem;
+      color: #333;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #f4f4f4;
+    }
+
+    /* Indented numbered list styling */
+    .nested-list {
+      margin: 10px 0 0 0;
+      padding-left: 24px; /* Controls main indentation */
+    }
+
+    .nested-list ol {
+      padding-left: 20px; /* Controls sub-list indentation */
+      list-style-type: lower-alpha; /* a, b, c for sub-items */
+      margin-top: 4px;
+    }
+
+    .nested-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Utility class to hide content */
+    .hidden {
+      display: none;
+    }
+
+    /* Button styling */
+    .toggle-btn {
+      background-color: #0066cc;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .toggle-btn:hover {
+      background-color: #0052a3;
+    }
+  </style>
+</head>
+<body>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Project Phase</th>
+        <th>Action Items</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Row 1 -->
+      <tr>
+        <td><strong>Phase 1: Planning</strong></td>
+        <td>
+          <button type="button" class="toggle-btn" onclick="toggleList(this)" aria-expanded="true">
+            Hide Steps
+          </button>
+          <ol class="nested-list">
+            <li>Define project scope and goals</li>
+            <li>Gather stakeholder requirements
+              <ol>
+                <li>Schedule kickoff meeting</li>
+                <li>Document technical constraints</li>
+              </ol>
+            </li>
+            <li>Finalize project timeline</li>
+          </ol>
+        </td>
+      </tr>
+
+      <!-- Row 2 -->
+      <tr>
+        <td><strong>Phase 2: Execution</strong></td>
+        <td>
+          <button type="button" class="toggle-btn" onclick="toggleList(this)" aria-expanded="false">
+            Show Steps
+          </button>
+          <ol class="nested-list hidden">
+            <li>Set up development environment</li>
+            <li>Build core components
+              <ol>
+                <li>Create database schema</li>
+                <li>Develop API endpoints</li>
+              </ol>
+            </li>
+            <li>Run integration tests</li>
+          </ol>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    function toggleList(button) {
+      // Find the <ol> immediately following the clicked button
+      const list = button.nextElementSibling;
+      const isHidden = list.classList.toggle('hidden');
+
+      // Update button text and accessibility attribute
+      button.textContent = isHidden ? 'Show Steps' : 'Hide Steps';
+      button.setAttribute('aria-expanded', !isHidden);
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+<!-- DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blogging | STL J-S</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -20,154 +161,7 @@
     </nav>
   </header>
 
-  <h1>Blogging Site</h1>
-  <br></br>
-  <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>STL John Personal Website</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      margin: 2rem;
-      color: #333;
-    }
-
-    /* Button Styling */
-    .toggle-btn {
-      background-color: #0066cc;
-      color: white;
-      border: none;
-      padding: 8px 16px;
-      font-size: 14px;
-      border-radius: 4px;
-      cursor: pointer;
-      margin-bottom: 12px;
-    }
-    .toggle-btn:hover {
-      background-color: #0052a3;
-    }
-
-    /* Table Styling */
-    table {
-      width: 100%;
-      max-width: 700px;
-      border-collapse: collapse;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-    th, td {
-      border: 1px solid #ddd;
-      padding: 12px 16px;
-      text-align: left;
-      vertical-align: top;
-    }
-    th {
-      background-color: #f4f6f8;
-      font-weight: 600;
-    }
-
-    /* Numbered List & Indentation Styling */
-    ol {
-      margin: 0;
-      padding-left: 20px; /* Base indentation */
-    }
-    ol ol {
-      margin-top: 6px;
-      padding-left: 24px; /* Deeper indentation for nested items */
-      list-style-type: lower-alpha; /* Changes sub-items to a, b, c */
-    }
-    li {
-      margin-bottom: 6px;
-    }
-
-    /* Utility class to hide elements */
-    .hidden {
-      display: none;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Show/Hide Button -->
-  <button id="toggleBtn" class="toggle-btn" onclick="toggleTable()">Hide Table</button>
-
-  <!-- HTML5 Table -->
-  <table id="dataTable">
-    <thead>
-      <tr>
-        <th>General Knowledge:</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>
-          In order to get to know someone you need to know/ ask certain things about them:<br>
-          Such as:<br>
-             1. What they do for a living.<br>
-             2. What they're currently working on.<br>
-             3. What struggles they're facing.<br>
-                a. Do they need/ want help from you or anyone else.<br>
-             4. What have they accomplished.<br>
-             5. What are they most proud of:<br>
-             a. Proud of;<br>
-             b. AND just as important Won't tell anyone.<br>
-          <p></p>
-          Comminication only occurs when two or more people want to exchange knowledge.<br>
-          If you see someone looking at their phone, before you interrupt them find out what they are working on.<br>
-          If something looks wrong, ask questions about it.  you'll gain more respect that way<br>
-          The best way to learn, is to watch others, read, listen to the wisdom of intelligent people<br>
-          Don't talk just to be heard.  Talk with a purpose</p>
-        </strong></td>
-        <td>
-          <!-- ol>
-            <li>Define project scope
-              <ol>
-                <li>Identify key stakeholders</li>
-                <li>Set budget limits</li>
-              </ol>
-            </li>
-            <li>Create timeline</li>
-        </ol -->
-        </td>
-      </tr>
-      <tr>
-        <td><th><strong>What I'm Thankful for:</strong></th></td> 
-          Comminication only occurs when two or more people want to exchange knowledge.<br>
-          If you see someone looking at their phone, before you interrupt them find out what they are working on.<br>
-          If something looks wrong, ask questions about it.  you'll gain more respect that way<br>
-          The best way to learn, is to watch others, read, listen to the wisdom of intelligent people<br>
-          Don't talk just to be heard.  Talk with a purpose<br>
-        <td>
-          <ol>
-            <li>Develop core features
-              <ol>
-                <li>Build database schema</li>
-                <li>Create user interface</li>
-              </ol>
-            </li>
-            <li>Run quality assurance tests</li>
-          </ol>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-
-  <script>
-    function toggleTable() {
-      const table = document.getElementById("dataTable");
-      const btn = document.getElementById("toggleBtn");
-
-      // Toggle the 'hidden' CSS class
-      table.classList.toggle("hidden");
-
-      // Update button text based on visibility
-      if (table.classList.contains("hidden")) {
-        btn.textContent = "Show Table";
-      } else {
-        btn.textContent = "Hide Table";
-      }
-    }
-  </script
+  
 
 END HERE
 
@@ -209,4 +203,4 @@ END HERE
     <p>&copy; 2026 STL J-S. All rights reserved.</p>
   </footer>
 </body>
-</html>
+</html -->
