@@ -20,45 +20,134 @@
     </nav>
   </header>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Project Phase</th>
-          <th>Action Items</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Phase 1: Planning</strong></td>
-          <td>
-            <ol>
-              <li>Define project scope
-                <ol type="a">
-                  <li>Identify key stakeholders</li>
-                  <li>Set budget limits</li>
-                </ol>
-              </li>
-              <li>Create timeline
-                <ul>
-                  <li>Draft milestone dates</li>
-                  <li>Assign team leads</li>
-                </ul>
-              </li>
-            </ol>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>Phase 2: Execution</strong></td>
-          <td>
-            <ol>
-              <li>Build core features</li>
-              <li>Run quality assurance tests</li>
-            </ol>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+START HETE
+  
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collapsible Table with Numbered Lists</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 2rem;
+      color: #333;
+    }
 
+    /* Button Styling */
+    .toggle-btn {
+      background-color: #0066cc;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      font-size: 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .toggle-btn:hover {
+      background-color: #0052a3;
+    }
+
+    /* Table Styling */
+    table {
+      width: 100%;
+      max-width: 700px;
+      border-collapse: collapse;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px 16px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #f4f6f8;
+      font-weight: 600;
+    }
+
+    /* Numbered List & Indentation Styling */
+    ol {
+      margin: 0;
+      padding-left: 20px; /* Base indentation */
+    }
+    ol ol {
+      margin-top: 6px;
+      padding-left: 24px; /* Deeper indentation for nested items */
+      list-style-type: lower-alpha; /* Changes sub-items to a, b, c */
+    }
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Utility class to hide elements */
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Show/Hide Button -->
+  <button id="toggleBtn" class="toggle-btn" onclick="toggleTable()">Hide Table</button>
+
+  <!-- HTML5 Table -->
+  <table id="dataTable">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Action Items (Numbered & Indented)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Phase 1: Planning</strong></td>
+        <td>
+          <ol>
+            <li>Define project scope
+              <ol>
+                <li>Identify key stakeholders</li>
+                <li>Set budget limits</li>
+              </ol>
+            </li>
+            <li>Create timeline</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Phase 2: Execution</strong></td>
+        <td>
+          <ol>
+            <li>Develop core features
+              <ol>
+                <li>Build database schema</li>
+                <li>Create user interface</li>
+              </ol>
+            </li>
+            <li>Run quality assurance tests</li>
+          </ol>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    function toggleTable() {
+      const table = document.getElementById("dataTable");
+      const btn = document.getElementById("toggleBtn");
+
+      // Toggle the 'hidden' CSS class
+      table.classList.toggle("hidden");
+
+      // Update button text based on visibility
+      if (table.classList.contains("hidden")) {
+        btn.textContent = "Show Table";
+      } else {
+        btn.textContent = "Hide Table";
+      }
+    }
+  </script
+  
 END HERE
 
   <main>
