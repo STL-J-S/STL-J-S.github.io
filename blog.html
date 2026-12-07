@@ -3,6 +3,230 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collapsible Table & Nested Lists</title>
+  <style>
+    /* Reset & Sticky Footer Layout */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding-top: 60px; /* Offset for fixed navbar */
+      background-color: #f8f9fa;
+      color: #212529;
+    }
+
+    /* Fixed Top Navbar */
+    header.navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background-color: #1e293b;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    header.navbar nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+    }
+
+    header.navbar nav a:hover {
+      color: #ffffff;
+    }
+
+    /* Main Content Container */
+    main {
+      flex: 1;
+      max-width: 900px;
+      width: 100%;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    /* Table Styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    /* Show/Hide Toggle Button */
+    .toggle-btn {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color 0.2s;
+    }
+
+    .toggle-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    /* Collapsible Menu (Collapsed on initial load) */
+    .collapsible-content {
+      display: none;
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .collapsible-content.open {
+      display: block;
+    }
+
+    /* Indented Numbered Lists */
+    ol.numbered-list {
+      padding-left: 22px; /* Primary indentation */
+      line-height: 1.6;
+    }
+
+    ol.numbered-list ol {
+      padding-left: 24px; /* Nested sub-list indentation */
+      list-style-type: lower-alpha;
+      margin-top: 4px;
+      margin-bottom: 6px;
+    }
+
+    /* Bottom Footer */
+    footer {
+      background-color: #1e293b;
+      color: #94a3b8;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.875rem;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed Top Navbar -->
+  <header class="navbar">
+    <strong>Project Dashboard</strong>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Reports</a>
+      <a href="#">Settings</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 30%;">Category</th>
+          <th style="width: 70%;">Details &amp; Action Items</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Row 1 -->
+        <tr>
+          <td><strong>Phase 1: Planning</strong></td>
+          <td>
+            <button type="button" class="toggle-btn" aria-expanded="false" onclick="toggleMenu(this)">
+              Show Steps
+            </button>
+            <div class="collapsible-content">
+              <ol class="numbered-list">
+                <li>Define project scope
+                  <ol>
+                    <li>Identify core stakeholders</li>
+                    <li>Draft initial requirements</li>
+                  </ol>
+                </li>
+                <li>Allocate budget and timeline</li>
+                <li>Approve kickoff milestone</li>
+              </ol>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Row 2 -->
+        <tr>
+          <td><strong>Phase 2: Execution</strong></td>
+          <td>
+            <button type="button" class="toggle-btn" aria-expanded="false" onclick="toggleMenu(this)">
+              Show Steps
+            </button>
+            <div class="collapsible-content">
+              <ol class="numbered-list">
+                <li>Build core architecture
+                  <ol>
+                    <li>Set up repository and CI/CD</li>
+                    <li>Develop database schema</li>
+                  </ol>
+                </li>
+                <li>Conduct quality assurance testing</li>
+                <li>Deploy to production</li>
+              </ol>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <!-- Bottom Footer -->
+  <footer>
+    &copy; 2026 Company Name. All rights reserved.
+  </footer>
+
+  <script>
+    function toggleMenu(button) {
+      const content = button.nextElementSibling;
+      const isOpen = content.classList.toggle('open');
+      button.textContent = isOpen ? 'Hide Steps' : 'Show Steps';
+      button.setAttribute('aria-expanded', isOpen);
+    }
+  </script>
+
+</body>
+</html>
+
+
+<!-- DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog Page | STL-John.S</title>
   <style>
     body {
@@ -82,14 +306,14 @@
       </tr>
     </thead>
     <tbody>
-      <!-- Row 1 -->
+      <!-- Row 1 --
       <tr>
         <td>
           <strong>General Knowledge</strong><br><br>
           <button type="button" class="toggle-btn" aria-expanded="false" onclick="toggleMenu(this)">Show</button>
         </td>
         <td>
-          <!-- The 'hidden' class ensures the menu starts collapsed -->
+          <!-- The 'hidden' class ensures the menu starts collapsed --
           <div class="collapsible-content hidden">
             <ol>
               <li><tr class="child-row">
@@ -121,7 +345,7 @@
         </td>
       </tr>
 
-      <!-- Row 2 -->
+      <!-- Row 2 --
       <tr>
         <td>
           <strong>I'm Thankful for</strong><br><br>
@@ -339,4 +563,4 @@
   </main>
 
 
-</html>
+</html -->
