@@ -3,6 +3,404 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STL John-S. | Blog Page</title>
+  <style>
+    /* 1. CSS Variables for Light & Dark Themes */
+    :root {
+      --bg-color: #f8fafc;
+      --surface-color: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: #e2e8f0;
+      --accent-color: #2563eb;
+      --accent-hover: #1d4ed8;
+      --nav-bg: rgba(255, 255, 255, 0.9);
+      --row-alt: #f1f5f9;
+    }
+
+    body.dark-mode {
+      --bg-color: #0f172a;
+      --surface-color: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+      --accent-color: #3b82f6;
+      --accent-hover: #60a5fa;
+      --nav-bg: rgba(30, 41, 59, 0.9);
+      --row-alt: #0f172a;
+    }
+
+    /* 2. Global Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* 3. Full-Width Display Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 1rem 5%;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent-color);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-color);
+    }
+
+    /* Dark Mode Toggle Switch */
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .theme-switch input {
+      appearance: none;
+      width: 44px;
+      height: 24px;
+      background-color: var(--border-color);
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.25s;
+    }
+
+    .theme-switch input::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      top: 3px;
+      left: 3px;
+      background-color: #ffffff;
+      transition: transform 0.25s;
+    }
+
+    .theme-switch input:checked {
+      background-color: var(--accent-color);
+    }
+
+    .theme-switch input:checked::before {
+      transform: translateX(20px);
+    }
+
+    /* 4. Main Blog Layout */
+    main {
+      max-width: 960px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Blog Post Cards */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .post-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, background-color 0.25s;
+    }
+
+    .post-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .post-meta {
+      font-size: 0.8rem;
+      color: var(--accent-color);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .post-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .post-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* 5. Interactive Show/Hide Table */
+    .table-section {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      overflow-x: auto;
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--row-alt);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    /* Pure HTML5/CSS3 Show/Hide Accordion inside Table Cells */
+    details summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      background-color: var(--accent-color);
+      color: #ffffff;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background-color 0.2s;
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details summary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    details summary::after {
+      content: "Show Details";
+    }
+
+    details[open] summary::after {
+      content: "Hide Details";
+    }
+
+    details[open] summary {
+      background-color: var(--text-secondary);
+    }
+
+    .hidden-content {
+      margin-top: 0.75rem;
+      padding: 0.75rem;
+      background-color: var(--row-alt);
+      border-left: 3px solid var(--accent-color);
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive adjustments for smaller screens */
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Full-Width Sticky Navbar -->
+  <header>
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="index.html" class="brand">Home</a>
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact me</a></li>
+        <li>
+          <label class="theme-switch" for="dark-toggle">
+            <input type="checkbox" id="dark-toggle" aria-label="Toggle dark mode">
+            <span>Dark Mode</span>
+          </label>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Blog Content -->
+  <main>
+    <section class="hero">
+      <h1>Modern Web Craft</h1>
+      <p>Clean tutorials on semantic HTML5, modern CSS3 architectures, and lightweight user interfaces.</p>
+    </section>
+
+    <!-- Featured Blog Cards -->
+    <section id="articles" class="posts-grid" aria-label="Featured Blog Posts">
+      <article class="post-card">
+        <div class="post-meta">CSS3 Architecture</div>
+        <h2>Mastering CSS Custom Properties</h2>
+        <p>Learn how root variables make building instant light and dark themes effortless without duplicating stylesheets.</p>
+      </article>
+
+      <article class="post-card">
+        <div class="post-meta">HTML5 Semantics</div>
+        <h2>Zero-JS Interactive Elements</h2>
+        <p>Native HTML5 tags like &lt;details&gt; and &lt;summary&gt; provide accessible show/hide toggles right out of the box.</p>
+      </article>
+    </section>
+
+    <!-- Table with Show/Hide Elements -->
+    <section id="archive" class="table-section" aria-label="Article Archive">
+      <div class="table-header">
+        <h2>Article Archive &amp; Summaries</h2>
+        <span style="font-size: 0.85rem; color: var(--text-secondary);">Click any button to toggle article notes</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Article Title</th>
+            <th>Category</th>
+            <th>Read Time</th>
+            <th>Summary &amp; Key Takeaways</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Responsive Flexbox Navbars</strong></td>
+            <td>Layout</td>
+            <td>4 min</td>
+            <td>
+              <details>
+                <summary></summary>
+                <div class="hidden-content">
+                  Covers <code>width: 100%</code> sticky headers, <code>justify-content: space-between</code>, and mobile wrapping breakpoints.
+                </div>
+              </details>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Accessible Color Contrast</strong></td>
+            <td>Design</td>
+            <td>6 min</td>
+            <td>
+              <details>
+                <summary></summary>
+                <div class="hidden-content">
+                  Explains how to maintain WCAG AA contrast ratios across both light surfaces and dark slate backgrounds.
+                </div>
+              </details>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Fluid Typography with Clamp()</strong></td>
+            <td>CSS3</td>
+            <td>5 min</td>
+            <td>
+              <details>
+                <summary></summary>
+                <div class="hidden-content">
+                  Replaces rigid media queries with <code>clamp(1rem, 2.5vw, 2rem)</code> so headings scale smoothly across displays.
+
+
+<!-- DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>New Blog Page | STL John-S</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -23,7 +421,7 @@
 
   <main>
     <h1>New Blog | Page</h1>
-        <!-- Row 1 -->
+        <!-- Row 1 --
         <tr>
           <td><strong>General Knowledge</strong></td>
           <td>
@@ -61,13 +459,13 @@
                   </ol>
                 </li>
                 <li>Allocate budget and timeline</li>
-                <li>Approve kickoff milestone</li -->
+                <li>Approve kickoff milestone</li --
               </ol>
             </div>
           </td>
         </tr>
 
-        <!-- Row 2 -->
+        <!-- Row 2 --
         <tr>
           <td><strong>Thankfil For</strong></td>
           <td>
@@ -94,4 +492,4 @@
     <p>&copy; 2026 STL J-S. All rights reserved.</p>
   </footer>
 </body>
-</html>
+</html -->
