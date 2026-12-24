@@ -3,43 +3,98 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>New Blog | STL John-S</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Exploring Native HTML5 Features</title>
 </head>
 <body>
+
   <header>
-    <nav class="navbar">
-      <a href="index.html" class="logo">STL John-S.</a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><details><summary>Info</summary>
-
-          <li><a href="blog.html">* Blog</a></li>
-          <li><a href="blog1.html">* NEW BLOG</a></li>
-          <li><a href="tech.html" class="active">* Tech</a></li>
-
-          </details></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
+    <h1>STL-John-1710 Blog Page</h1>
+    <nav>
+      <a href="#latest">Latest Post</a> |
+      <a href="#archive">Archive</a> |
+      <a href="#about">About</a>
     </nav>
+    <hr>
   </header>
 
-  <!-- main>
-    <h1>Featured Projects</h1>
-    <div class="card-grid">
-      <article class="card">
-        <h2>Check often for new Updates</h2>
-        <p></p>
-        <p>This website demonostrates some of my skills</p>
-        <p>As this is a clean productivity website using HTML5, CSS, and Javascript.</p>
-      </article>
-    </div>
-  </main -->
+  <main>
+    <article id="latest">
+      <header>
+        <h2>Building Interactive Content Without JavaScript</h2>
+        <p>
+          Published on <time datetime="2026-12-24">December 24, 2026</time> by <strong>Alex Morgan</strong>
+        </p>
+      </header>
+
+      <section>
+        <p>
+          Modern web development often relies heavily on JavaScript frameworks for even the simplest interactions. However, pure HTML5 includes built-in semantic elements that handle common UI patterns natively, improving accessibility and performance right out of the box.
+        </p>
+        <p>
+          One of the most underrated features is the disclosure widget, created using the <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> tags. Click the sections below to expand or collapse additional content.
+        </p>
+      </section>
+
+      <!-- Show/Hide Feature 1: Read More Section -->
+      <section>
+        <details>
+          <summary><strong>Read the Full Deep-Dive (Click to Show/Hide)</strong></summary>
+          <p>
+            When you wrap content inside a <code>&lt;details&gt;</code> tag, the browser automatically hides everything except the text inside the <code>&lt;summary&gt;</code> element.
+          </p>
+          <p>
+            Because this behavior is native to the browser:
+          </p>
+          <ul>
+            <li>Screen readers automatically announce the expanded or collapsed state.</li>
+            <li>Keyboard users can toggle it using the <kbd>Enter</kbd> or <kbd>Space</kbd> keys.</li>
+            <li>Zero external scripts or stylesheets are required.</li>
+          </ul>
+        </details>
+      </section>
+
+      <br>
+
+      <!-- Show/Hide Feature 2: Open by default using the 'open' attribute -->
+      <section>
+        <details open>
+          <summary><strong>Author's Notes &amp; Quick Tip (Expanded by Default)</strong></summary>
+          <p>
+            By adding the boolean <code>open</code> attribute to the opening <code>&lt;details&gt;</code> tag, the section starts visible to the reader, who can then click to hide it if they wish.
+          </p>
+        </details>
+      </section>
+
+      <br>
+
+      <!-- Show/Hide Feature 3: Bonus / Spoiler / Comments -->
+      <aside>
+        <details>
+          <summary><strong>View Reader Comments (2)</strong></summary>
+          <article>
+            <h4>Samira K.</h4>
+            <p><small><time datetime="2026-12-24T10:15">10:15 AM</time></small></p>
+            <p>Great reminder! Using native HTML5 keeps page loads instantaneous.</p>
+          </article>
+          <hr>
+          <article>
+            <h4>Jordan T.</h4>
+            <p><small><time datetime="2026-12-24T11:42">11:42 AM</time></small></p>
+            <p>I love using this for FAQ sections and spoiler tags.</p>
+          </article>
+        </details>
+      </aside>
+
+      <footer>
+        <p><small>Tags: <mark>HTML5</mark>, Web Standards, Accessibility</small></p>
+      </footer>
+    </article>
+  </main>
 
   <footer>
-    <p>&copy; 2026 STL J-S. All rights reserved.</p>
+    <hr>
+    <p><small>&copy; 2026 | STL-John-1710 | All Rights Reserved.</small></p>
   </footer>
+
 </body>
 </html>
