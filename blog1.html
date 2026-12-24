@@ -20,20 +20,11 @@
   <main>
     <article id="latest">
       <header>
-        <h2>Building Interactive Content Without JavaScript</h2>
+        <h2>Building Interactive blog posts for STL-John-1710</h2>
         <p>
           Published on <time datetime="2026-12-24">December 24, 2026</time> by <strong>STL-John-1710</strong>
         </p>
       </header>
-
-      <!-- section>
-        <p>
-          Modern web development often relies heavily on JavaScript frameworks for even the simplest interactions. However, pure HTML5 includes built-in semantic elements that handle common UI patterns natively, improving accessibility and performance right out of the box.
-        </p>
-        <p>
-          One of the most underrated features is the disclosure widget, created using the <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> tags. Click the sections below to expand or collapse additional content.
-        </p>
-      </section -->
 
       <!-- Show/Hide Feature 1: Read More Section -->
       <section>
@@ -65,64 +56,34 @@
           </details>
       </section>
 
-        <!-- Row 2 -->
-        <tr>
-          <td><strong>Thankful For:</strong></td>
-          <td>
-            <div class="collapsible-content">
-              <ol class="numbered-list">
-                <li>for being able to eat, sleep, breath, communicate with others</li>
-                <li>for being able to help others when they need help.</li>
-                <li>for being able to be intelligent, in that I have observed others and figured out a solution to the problem.</li>
-                <li>for freedon of speech, and to worship.</li>
-                <li>for having a house to keep me warm jn the winter and cool in the summer</li>
-                <!--li>Build core architecture
-                  <ol>
-                    <li>Set up repository and CI/CD</li>
-                    <li>Develop database schema</li>
-                  </ol>
-                </li>
-                <li>Conduct quality assurance testing</li>
-                <li>Deploy to production</li -->
-              </ol>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-END
-Read the Full Deep-Dive (Click to Show/Hide)</strong></summary>
-          <p>
-            When you wrap content inside a <code>&lt;details&gt;</code> tag, the browser automatically hides everything except the text inside the <code>&lt;summary&gt;</code> element.
-          </p>
-          <p>
-            Because this behavior is native to the browser:
-          </p>
-          <ul>
-            <li>Screen readers automatically announce the expanded or collapsed state.</li>
-            <li>Keyboard users can toggle it using the <kbd>Enter</kbd> or <kbd>Space</kbd> keys.</li>
-            <li>Zero external scripts or stylesheets are required.</li>
-          </ul>
+      <!-- Row 2 -->
+      <section>
+        <details>
+          <summary><strong>Thankful For:</strong></summary>
+            <p>for being able to eat, sleep, breath, communicate with others.</p>
+          <p>for being able to help others when they need help.</p>
+          <p>for being able to be intelligent, in that I have observed others and figured out a solution to the problem.</p>
+          <p>for freedon of speech, and to worship.</p>
+          <p>for having a house to keep me warm jn the winter and cool in the summer.</p>
         </details>
       </section>
 
       <br>
 
       <!-- Show/Hide Feature 2: Open by default using the 'open' attribute -->
-      <section>
+      <!--section>
         <details open>
           <summary><strong>Author's Notes &amp; Quick Tip (Expanded by Default)</strong></summary>
           <p>
             By adding the boolean <code>open</code> attribute to the opening <code>&lt;details&gt;</code> tag, the section starts visible to the reader, who can then click to hide it if they wish.
           </p>
         </details>
-      </section>
+      </section -->
 
       <br>
 
       <!-- Show/Hide Feature 3: Bonus / Spoiler / Comments -->
-      <aside>
+      <!-- aside>
         <details>
           <summary><strong>View Reader Comments (2)</strong></summary>
           <article>
@@ -137,7 +98,7 @@ Read the Full Deep-Dive (Click to Show/Hide)</strong></summary>
             <p>I love using this for FAQ sections and spoiler tags.</p>
           </article>
         </details>
-      </aside>
+      </aside -->
 
       <footer>
         <p><small>Tags: <mark>HTML5</mark>, Web Standards, Accessibility</small></p>
