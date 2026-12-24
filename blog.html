@@ -5,139 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>STL John-S. | Blog Page</title>
   <link rel="stylesheet" href="style.css">
-  <style>
-    /* Reset & Sticky Footer Layout */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      padding-top: 60px; /* Offset for fixed navbar */
-      background-color: #f8f9fa;
-      color: #212529;
-    }
-
-    /* Fixed Top Navbar */
-    header.navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 60px;
-      background-color: #1e293b;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 24px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-      z-index: 1000;
-    }
-
-    header.navbar nav a {
-      color: #cbd5e1;
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 0.95rem;
-    }
-
-    header.navbar nav a:hover {
-      color: #ffffff;
-    }
-
-    /* Main Content Container */
-    main {
-      flex: 1;
-      max-width: 900px;
-      width: 100%;
-      margin: 32px auto;
-      padding: 0 20px;
-    }
-
-    /* Table Styling */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: #ffffff;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    }
-
-    th, td {
-      padding: 16px;
-      text-align: left;
-      border-bottom: 1px solid #e2e8f0;
-      vertical-align: top;
-    }
-
-    th {
-      background-color: #f1f5f9;
-      font-weight: 600;
-      color: #334155;
-    }
-
-    /* Show/Hide Toggle Button */
-    .toggle-btn {
-      background-color: #2563eb;
-      color: #ffffff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 0.875rem;
-      font-weight: 500;
-      transition: background-color 0.2s;
-    }
-
-    .toggle-btn:hover {
-      background-color: #1d4ed8;
-    }
-
-    /* Collapsible Menu (Collapsed on initial load) */
-    .collapsible-content {
-      display: none;
-      margin-top: 12px;
-      padding-top: 8px;
-      border-top: 1px dashed #cbd5e1;
-    }
-
-    .collapsible-content.open {
-      display: block;
-    }
-
-    /* Indented Numbered Lists */
-    ol.numbered-list {
-      padding-left: 22px; /* Primary indentation */
-      line-height: 1.6;
-    }
-
-    ol.numbered-list ol {
-      padding-left: 24px; /* Nested sub-list indentation */
-      list-style-type: lower-alpha;
-      margin-top: 4px;
-      margin-bottom: 6px;
-    }
-
-    /* Bottom Footer */
-    footer {
-      background-color: #1e293b;
-      color: #94a3b8;
-      text-align: center;
-      padding: 16px;
-      font-size: 0.875rem;
-      margin-top: auto;
-    }
-  </style>
 </head>
 <body>
-
   <!-- Fixed Top Navbar -->
     <header class="navbar">
     <nav>
@@ -154,101 +23,60 @@
       <a href="contact.html">Contact</a>
     </nav>
   </header>
-    <!-- header class="navbar">
-      <a href="index.html" class="logo">STL John-S.</a>
-    <nav>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="blog.html">Blog</a></ul><li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-</header -->
 
   <!-- Main Content -->
   <main>
-    <table>
-      <thead>
-        <tr>
-          <th style="width: 30%;">Category</th>
-          <th style="width: 70%;">Details &amp; Action Items</th>
-        </tr>
-      </thead>
-      <tbody>
-        <!-- Row 1 -->
-        <tr>
-          <td><strong>General Knowledge</strong></td>
-          <td>
-            <button type="button" class="toggle-btn" aria-expanded="false" onclick="toggleMenu(this)">
-              Show Steps
-            </button>
-            <div class="collapsible-content">
-              <ol class="numbered-list">
-                <li>In order to get to know someone you need to know/ ask certain things about them:</li>
-                  <mark style="background-color: black; color: yellow;">Such as:</mark>
-                <li>What they do for a living.</li>
-                <li>What they're currently working on.</li>
-                <li>What struggles they're facing.
-                  <ol>
-                    <li>Do they need/ want help from you or anyone else.</li>
-                  </ol>
-                </li>
-                <li>What have they accomplished.</li>
-                <li>What are they:
-                  <ol>
-                    <li>Proud of;</li>
-                    <li>AND just as important Won't tell anyone.</li>
-                  </ol>
-                </li>
-                <li>Comminication only occurs when two or more people want to exchange knowledge.</li>
-                <li>If you see someone looking at their phone, before you interrupt them find out what they are working on.</li>
-                <li>If something looks wrong, ask questions about it.  you'll gain more respect that way</li>
-                <li>The best way to learn, is to watch others, read, listen to the wisdom of intelligent people</li>
-                <li>Don't talk just to be heard.  Talk with a purpose</li>
-                <!-- li>Define project scope
-                  <ol>
-                    <li>Identify core stakeholders</li>
-                    <li>Draft initial requirements</li>
-                  </ol>
-                </li>
-                <li>Allocate budget and timeline</li>
-                <li>Approve kickoff milestone</li -->
-              </ol>
-            </div>
-          </td>
-        </tr>
+    <article id="latest">
+      <header>
+        <h2>Building Interactive blog posts for STL-John-1710</h2>
+        <p>
+          Published on <time datetime="2026-12-24">December 24, 2026</time> by <strong>STL-John-1710</strong>
+        </p>
+      </header>
 
-        <!-- Row 2 -->
-        <tr>
-          <td><strong>Thankful For:</strong></td>
-          <td>
-            <button type="button" class="toggle-btn" aria-expanded="false" onclick="toggleMenu(this)">
-              Show Steps
-            </button>
-            <div class="collapsible-content">
-              <ol class="numbered-list">
-                <li>for being able to eat, sleep, breath, communicate with others</li>
-                <li>for being able to help others when they need help.</li>
-                <li>for being able to be intelligent, in that I have observed others and figured out a solution to the problem.</li>
-                <li>for freedon of speech, and to worship.</li>
-                <li>for having a house to keep me warm jn the winter and cool in the summer</li>
-                <!--li>Build core architecture
-                  <ol>
-                    <li>Set up repository and CI/CD</li>
-                    <li>Develop database schema</li>
-                  </ol>
-                </li>
-                <li>Conduct quality assurance testing</li>
-                <li>Deploy to production</li -->
-              </ol>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </main>
+      <!-- Show/Hide Feature 1: Read More Section -->
+      <section>
+        <details>
+          <summary><strong>General knowledge</strong></summary>
+            <p>In order to get to know someone you need to know/ ask certain things about them:</p>
+              <mark style="background-color: black; color: yellow;">Such as:</mark>
+            <ul>
+              <li>What they do for a living.</li>
+              <li>What they're currently working on.</li>
+              <li>What struggles they're facing.
+                <ul>
+                  <li>Do they need/ want help from you or anyone else.</li>
+                </ul>
+              </li>
+            </ul>
+            <p>What have they accomplished.</p>
+            <p>What are they:
+              <ul>
+                <li>Proud of;</li>
+                <li>AND just as important Won't tell anyone.</li>
+              </ul>
+            </p>
+            <p>Comminication only occurs when two or more people want to exchange knowledge.</p>
+            <p>If you see someone looking at their phone, before you interrupt them find out what they are working on.</p>
+            <p>If something looks wrong, ask questions about it.  you'll gain more respect that way</p>
+            <p>The best way to learn, is to watch others, read, listen to the wisdom of intelligent people</p>
+            <p>Don't talk just to be heard.  Talk with a purpose</p>
+          </details>
+      </section>
+
+      <!-- Row 2 -->
+      <section>
+        <details>
+          <summary><strong>Thankful For:</strong></summary>
+            <p>for being able to eat, sleep, breath, communicate with others.</p>
+          <p>for being able to help others when they need help.</p>
+          <p>for being able to be intelligent, in that I have observed others and figured out a solution to the problem.</p>
+          <p>for freedon of speech, and to worship.</p>
+          <p>for having a house to keep me warm jn the winter and cool in the summer.</p>
+        </details>
+      </section>
+
+      <br>
 
   <!-- Bottom Footer -->
   <footer>
