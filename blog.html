@@ -3,27 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>STL John-S. | Blog Page</title>
+  <title>About | STL John-S</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Fixed Top Navbar -->
-    <header class="navbar">
-    <nav>
-      <a href="index.html" class="logo" style="text-align: center;">STL John-S.</a><br>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">STL John-S.</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
         <li><details><summary>Info</summary>
 
           <li><a href="blog.html" class="active">* Blog</a></li>
-          <br>
           <li><a href="tech.html">* Tech</a></li>
 
           </details></li>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
     </nav>
   </header>
+
+  <main>
+    <h1>About Me | Page</h1>
 
   <!-- Main Content -->
   <main>
@@ -67,33 +70,10 @@
   
       <br></br>
 
-      <!-- Row 2 -->
-      <section>
-        <details>
-          <summary><strong>Thankful For:</strong></summary>
-            <p>for being able to eat, sleep, breath, communicate with others.</p>
-          <p>for being able to help others when they need help.</p>
-          <p>for being able to be intelligent, in that I have observed others and figured out a solution to the problem.</p>
-          <p>for freedon of speech, and to worship.</p>
-          <p>for having a house to keep me warm jn the winter and cool in the summer.</p>
-        </details>
-      </section>
+  </main>
 
-      <br>
-
-  <!-- Bottom Footer -->
   <footer>
-    &copy; 2026 STL John-S.. All rights reserved.
+    <p>&copy; 2026 STL J-S. All rights reserved.</p>
   </footer>
-
-  <script>
-    function toggleMenu(button) {
-      const content = button.nextElementSibling;
-      const isOpen = content.classList.toggle('open');
-      button.textContent = isOpen ? 'Hide Steps' : 'Show Steps';
-      button.setAttribute('aria-expanded', isOpen);
-    }
-  </script>
-
 </body>
 </html>
