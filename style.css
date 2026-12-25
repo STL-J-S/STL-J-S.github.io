@@ -108,6 +108,7 @@ main {
 h1, h2 {
   color: #111827;
   margin-bottom: 0.75rem;
+  background-color: yellow;
 }
 
 p {
